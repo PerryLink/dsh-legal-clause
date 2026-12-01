@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-clause-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-legal-clause-hero-zh-light.webp" width="100%" alt="dsh-legal-clause 配图：左列是插件名与两行价值句；右侧是拆出来的条款树——10 个编号节点各自挂着映射到的键，下面是 12 格覆盖率条（10 格命中、2 格空着）与缺失的 price_adjustment、data_protection 两个键，未映射 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-zh-light.webp" width="100%" alt="dsh-legal-clause 配图：左列是插件名与两行价值句；右侧是拆出来的条款树——10 个编号节点各自挂着映射到的键，下面是 12 格覆盖率条（10 格命中、2 格空着）与缺失的 price_adjustment、data_protection 两个键，未映射 0">
 </picture>
 
 # dsh-legal-clause
@@ -45,8 +45,8 @@ dsh plugin --profile <profile> add dsh-legal-clause
 - **不适合**：扫描件、PDF、Word 原件（要先转成纯文本）；逐条法律意见或风险评级；把客户合同上传到任何地方（只在你的电脑上算）。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-clause-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-legal-clause-flow-v5-light.svg" width="100%" alt="dsh-legal-clause 结构图：左侧条款树主干上的 10 条条款，各有一条 ribbon 连到右侧 12 键 playbook 的对应键格；price_adjustment 与 data_protection 两格是空的（没有条款命中），右侧按 risk / control / commercial / performance 四类给出 present/total；底部是 R0 只读核查与 R1 本地写入两条边界轨">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-flow-v5-light.svg" width="100%" alt="dsh-legal-clause 结构图：左侧条款树主干上的 10 条条款，各有一条 ribbon 连到右侧 12 键 playbook 的对应键格；price_adjustment 与 data_protection 两格是空的（没有条款命中），右侧按 risk / control / commercial / performance 四类给出 present/total；底部是 R0 只读核查与 R1 本地写入两条边界轨">
 </picture>
 
 ## 三步上手
@@ -143,11 +143,11 @@ dsh plugin --profile <profile> add dsh-legal-clause
 pnpm build && node samples/quickstart/run.mjs --check
 ```
 
-![dsh-legal-clause quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-legal-clause quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/quickstart.png)
 
 *真实命令 `node samples/quickstart/run.mjs --check` 跑在随包 10 条合成 NDA 上：10 条条款、0 条未映射、12 键中命中 10 项（缺 `price_adjustment`、`data_protection`）、编号问题 0 条，金标一致。出处见 [`screenshots.json`](screenshots.json)，金标见 `samples/quickstart/expected/result.json`。*
 
-![dsh-legal-clause quickstart 真实运行输出](docs/assets/dsh-legal-clause-demo.gif)
+![dsh-legal-clause quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 

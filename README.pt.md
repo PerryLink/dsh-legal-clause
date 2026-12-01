@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-clause-hero-en-dark.webp">
-  <img src="docs/assets/dsh-legal-clause-hero-en-light.webp" width="100%" alt="Banner do dsh-legal-clause: o nome e duas frases de valor à esquerda; à direita, a árvore de cláusulas — dez nós numerados, cada um com a chave a que foi mapeado — e a faixa de cobertura de 12 casas com 10 chaves preenchidas e as duas chaves ausentes price_adjustment e data_protection vazadas, sem cláusulas sem mapeamento">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-en-light.webp" width="100%" alt="Banner do dsh-legal-clause: o nome e duas frases de valor à esquerda; à direita, a árvore de cláusulas — dez nós numerados, cada um com a chave a que foi mapeado — e a faixa de cobertura de 12 casas com 10 chaves preenchidas e as duas chaves ausentes price_adjustment e data_protection vazadas, sem cláusulas sem mapeamento">
 </picture>
 
 # dsh-legal-clause
@@ -45,8 +45,8 @@ O `dsh-legal-clause` transforma um texto plano de contrato em árvore de cláusu
 - **Não adequado para**: digitalizações, PDF ou arquivos Word originais (primeiro converta para texto plano); pareceres jurídicos cláusula a cláusula ou avaliações de risco; enviar um contrato de cliente para qualquer lugar (tudo roda na sua máquina).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-clause-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-legal-clause-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-legal-clause: as dez cláusulas do tronco enviam uma fita para a sua casa de chave no baralho de 12 chaves; price_adjustment e data_protection ficam vazadas porque nenhuma cláusula chegou a elas; a coluna direita pontua risk / control / commercial / performance como present/total; fecham dois carris: R0 só leitura e R1 escrita local">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-legal-clause: as dez cláusulas do tronco enviam uma fita para a sua casa de chave no baralho de 12 chaves; price_adjustment e data_protection ficam vazadas porque nenhuma cláusula chegou a elas; a coluna direita pontua risk / control / commercial / performance como present/total; fecham dois carris: R0 só leitura e R1 escrita local">
 </picture>
 
 ## Instalação em três passos
@@ -143,11 +143,11 @@ Você também pode rodar (execução real; a captura é um render da saída dest
 pnpm build && node samples/quickstart/run.mjs --check
 ```
 
-![Saída real do quickstart do dsh-legal-clause](docs/assets/quickstart.png)
+![Saída real do quickstart do dsh-legal-clause](https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/quickstart.png)
 
 *O comando real `node samples/quickstart/run.mjs --check` no NDA sintético de 10 cláusulas incluído: 10 cláusulas, 0 não resolvidas, 10 das 12 chaves presentes (faltam `price_adjustment` e `data_protection`), 0 problemas de numeração e o arquivo de ouro confere. Procedência em [`screenshots.json`](screenshots.json); o arquivo de ouro é `samples/quickstart/expected/result.json`.*
 
-![Saída real do quickstart do dsh-legal-clause](docs/assets/dsh-legal-clause-demo.gif)
+![Saída real do quickstart do dsh-legal-clause](https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

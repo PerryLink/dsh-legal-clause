@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-clause-hero-en-dark.webp">
-  <img src="docs/assets/dsh-legal-clause-hero-en-light.webp" width="100%" alt="dsh-legal-clause banner: the plugin name and two value lines on the left; on the right the parsed clause tree — ten numbered nodes, each carrying the key it was mapped to — then the 12-slot coverage strip with 10 keys filled and the two missing keys price_adjustment and data_protection left hollow, unresolved 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-en-light.webp" width="100%" alt="dsh-legal-clause banner: the plugin name and two value lines on the left; on the right the parsed clause tree — ten numbered nodes, each carrying the key it was mapped to — then the 12-slot coverage strip with 10 keys filled and the two missing keys price_adjustment and data_protection left hollow, unresolved 0">
 </picture>
 
 # dsh-legal-clause
@@ -45,8 +45,8 @@ dsh plugin --profile <profile> add dsh-legal-clause
 - **Not for**: scans, PDFs or Word originals (convert to plain text first); per-clause legal advice or risk ratings; uploading a customer contract anywhere (everything runs on your machine).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-clause-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-legal-clause-flow-v5-light.svg" width="100%" alt="dsh-legal-clause structure: the ten clauses on the clause-tree spine each send one ribbon to its key cell in the 12-key playbook deck; price_adjustment and data_protection stay hollow because no clause reached them; the right column scores risk / control / commercial / performance as present/total; two boundary rails close the figure — R0 read-only checks and R1 local writes">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-flow-v5-light.svg" width="100%" alt="dsh-legal-clause structure: the ten clauses on the clause-tree spine each send one ribbon to its key cell in the 12-key playbook deck; price_adjustment and data_protection stay hollow because no clause reached them; the right column scores risk / control / commercial / performance as present/total; two boundary rails close the figure — R0 read-only checks and R1 local writes">
 </picture>
 
 ## Three-step setup
@@ -143,11 +143,11 @@ You can also run it yourself (a real run; the screenshot is a render of this com
 pnpm build && node samples/quickstart/run.mjs --check
 ```
 
-![dsh-legal-clause quickstart real terminal output](docs/assets/quickstart.png)
+![dsh-legal-clause quickstart real terminal output](https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/quickstart.png)
 
 *The real command `node samples/quickstart/run.mjs --check` on the shipped 10-clause synthetic NDA: 10 clauses, 0 unresolved, 10 of the 12 keys present (missing `price_adjustment` and `data_protection`), 0 numbering issues, golden file matches. Provenance in [`screenshots.json`](screenshots.json); the golden file is `samples/quickstart/expected/result.json`.*
 
-![dsh-legal-clause quickstart real terminal output](docs/assets/dsh-legal-clause-demo.gif)
+![dsh-legal-clause quickstart real terminal output](https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

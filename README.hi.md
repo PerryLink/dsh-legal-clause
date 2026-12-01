@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-clause-hero-en-dark.webp">
-  <img src="docs/assets/dsh-legal-clause-hero-en-light.webp" width="100%" alt="dsh-legal-clause बैनर: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर बना क्लॉज़-वृक्ष — दस क्रमांकित नोड, हर एक उस कुंजी के साथ जिस पर वह मैप हुआ — और 12 खानों की कवरेज पट्टी जिसमें 10 कुंजियाँ भरी और price_adjustment व data_protection दो कुंजियाँ खाली हैं, अनमैप्ड 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-en-light.webp" width="100%" alt="dsh-legal-clause बैनर: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर बना क्लॉज़-वृक्ष — दस क्रमांकित नोड, हर एक उस कुंजी के साथ जिस पर वह मैप हुआ — और 12 खानों की कवरेज पट्टी जिसमें 10 कुंजियाँ भरी और price_adjustment व data_protection दो कुंजियाँ खाली हैं, अनमैप्ड 0">
 </picture>
 
 # dsh-legal-clause
@@ -45,8 +45,8 @@ dsh plugin --profile <profile> add dsh-legal-clause
 - **इनके लिए उपयुक्त नहीं**: स्कैन, PDF या Word की मूल फ़ाइलें (पहले सादे टेक्स्ट में बदलें); क्लॉज़-दर-क्लॉज़ कानूनी सलाह या जोखिम रेटिंग; ग्राहक अनुबंध को कहीं अपलोड करना (सब कुछ आपकी मशीन पर चलता है)।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-legal-clause-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-legal-clause-flow-v5-light.svg" width="100%" alt="dsh-legal-clause की संरचना: क्लॉज़-वृक्ष की रीढ़ पर दस क्लॉज़ में से हर एक अपनी कुंजी तक एक रिबन भेजता है; price_adjustment और data_protection खाली रहती हैं क्योंकि कोई क्लॉज़ उन तक नहीं पहुँचा; दायाँ स्तंभ risk / control / commercial / performance को present/total के रूप में दिखाता है; नीचे दो सीमा-पट्टियाँ हैं — R0 केवल पढ़ने वाले और R1 स्थानीय लिखने वाले औज़ार">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-flow-v5-light.svg" width="100%" alt="dsh-legal-clause की संरचना: क्लॉज़-वृक्ष की रीढ़ पर दस क्लॉज़ में से हर एक अपनी कुंजी तक एक रिबन भेजता है; price_adjustment और data_protection खाली रहती हैं क्योंकि कोई क्लॉज़ उन तक नहीं पहुँचा; दायाँ स्तंभ risk / control / commercial / performance को present/total के रूप में दिखाता है; नीचे दो सीमा-पट्टियाँ हैं — R0 केवल पढ़ने वाले और R1 स्थानीय लिखने वाले औज़ार">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -143,11 +143,11 @@ dsh plugin --profile <profile> add dsh-legal-clause
 pnpm build && node samples/quickstart/run.mjs --check
 ```
 
-![dsh-legal-clause quickstart का वास्तविक टर्मिनल आउटपुट](docs/assets/quickstart.png)
+![dsh-legal-clause quickstart का वास्तविक टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/quickstart.png)
 
 *साथ आए 10-क्लॉज़ सिंथेटिक NDA पर वास्तविक कमांड `node samples/quickstart/run.mjs --check`: 10 क्लॉज़, 0 अनसुलझे, 12 में से 10 कुंजियाँ मौजूद (`price_adjustment` और `data_protection` गायब), 0 नंबरिंग समस्याएँ, गोल्डन फ़ाइल मेल खाती है। स्रोत-विवरण [`screenshots.json`](screenshots.json) में; गोल्डन फ़ाइल `samples/quickstart/expected/result.json` है।*
 
-![dsh-legal-clause quickstart का वास्तविक टर्मिनल आउटपुट](docs/assets/dsh-legal-clause-demo.gif)
+![dsh-legal-clause quickstart का वास्तविक टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
