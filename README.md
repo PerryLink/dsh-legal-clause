@@ -11,7 +11,7 @@
 
 面向 DeepSeek Harness 的合同条款静态检查插件：按行首编号切分条款，用标题与正文里的关键词把每条映射到风险 / 控制 / 商务 / 履约四类共 12 个键，再报告缺口与编号问题；不联网、不调用模型、不上传。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.4-alpha.4`（2026-12-05）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

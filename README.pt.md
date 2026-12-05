@@ -11,7 +11,7 @@
 
 Um verificador estático de cláusulas para o DeepSeek Harness: divide as cláusulas pela numeração inicial, mapeia cada uma para uma das 12 chaves (risco / controle / comercial / execução) por palavras-chave do título e do corpo, e reporta lacunas e problemas de numeração. Sem rede, sem chamada a modelo e sem upload.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.4-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
