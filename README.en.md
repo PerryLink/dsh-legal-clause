@@ -11,7 +11,7 @@
 
 A contract-clause static checker for DeepSeek Harness: it splits clauses by their leading numbers, maps each clause to one of 12 keys across risk / control / commercial / performance using title and body keywords, then reports gaps and numbering problems. No network, no model call, no upload.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.4-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
