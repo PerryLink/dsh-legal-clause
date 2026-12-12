@@ -1,4 +1,4 @@
-export type ClauseErrorCode='E_CLAUSE_EMPTY'|'E_CLAUSE_TREE_INVALID'|'E_CLAUSE_EXPORT_FAILED'|'E_CLAUSE_TREE_NOT_FOUND'|'E_PLAYBOOK_INVALID'|'E_PLAYBOOK_NOT_FOUND'
+export type ClauseErrorCode='E_CLAUSE_EMPTY'|'E_CLAUSE_TREE_INVALID'|'E_CLAUSE_EXPORT_FAILED'|'E_CLAUSE_TREE_NOT_FOUND'|'E_PLAYBOOK_INVALID'|'E_PLAYBOOK_UNKNOWN_KEY'|'E_PLAYBOOK_NOT_FOUND'
 /** User-facing text for every error code: one plain sentence plus one next action. */
 const CLAUSE_HUMAN:Record<ClauseErrorCode,{text:string;next:string}>={
  E_CLAUSE_EMPTY:{text:'合同文本是空的，没有任何条款可以拆',next:'粘贴或选择一份带“1.”“2.”编号的纯文本合同'},
@@ -6,6 +6,7 @@ const CLAUSE_HUMAN:Record<ClauseErrorCode,{text:string;next:string}>={
  E_CLAUSE_EXPORT_FAILED:{text:'条款树导出失败，没有写出 JSON 文件',next:'确认导出目录可写，或换一个合同编号'},
  E_CLAUSE_TREE_NOT_FOUND:{text:'找不到这个合同编号对应的条款树',next:'先用 legal_clause_tree 拆一次，再导出或检查'},
  E_PLAYBOOK_INVALID:{text:'自定义条款清单是空的，或者里面有重复的键',next:'给每个条款一个不重复的英文键名，至少保留一个'},
+ E_PLAYBOOK_UNKNOWN_KEY:{text:'自定义条款清单里有内置 12 键之外的键',next:'可用键只有：confidentiality、liability、indemnity、termination、assignment、governing_law、dispute、payment、price_adjustment、ip、warranty、data_protection'},
  E_PLAYBOOK_NOT_FOUND:{text:'找不到这个版本的自定义条款清单',next:'先用 legal_playbook_register 注册这个版本，再检查'},
 }
 /** `human sentence（E_CODE）｜Next: one action` — the only text shown to end users. */
