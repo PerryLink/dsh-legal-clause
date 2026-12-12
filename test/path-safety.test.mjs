@@ -78,3 +78,19 @@ test('the export tool refuses a traversal contract id', async () => {
     await assert.rejects(() => access(path.join(baseDir, 'evil.json')))
   } finally { await rm(dir, { recursive: true, force: true }) }
 })
+
+test('a symlinked export file is rejected and the target is unchanged', async () => {
+  const dir = await temp()
+  try {
+    const baseDir = path.join(dir, 'store')
+    const by = Object.fromEntries(createTools({ contracts: new T(), baseDir }).map((tool) => [tool.name, tool]))
+    const exec = { callId: 'symlink' }
+    await by['legal_clause_tree'].execute({ contract_text: '1. Confidentiality\nSecret.', contract_id: 's1' }, exec)
+    const target = path.join(dir, 'target.txt')
+    await writeFile(target, 'ORIGINAL')
+    await mkdir(path.join(baseDir, 'exports'), { recursive: true })
+    await symlink(target, path.join(baseDir, 'exports', 's1.json'))
+    await assert.rejects(() => by['legal_export_tree'].execute({ contract_id: 's1' }, exec), code('E_LEGAL_PATH_SYMLINK'))
+    assert.equal(await readFile(target, 'utf8'), 'ORIGINAL')
+  } finally { await rm(dir, { recursive: true, force: true }) }
+})

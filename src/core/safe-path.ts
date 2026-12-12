@@ -1,8 +1,8 @@
-import { mkdir, realpath } from 'node:fs/promises'
+import { lstat, mkdir, realpath } from 'node:fs/promises'
 import path from 'node:path'
 
 /** Error raised when an export path would leave the directory the caller owns. */
-export type LegalErrorCode = 'E_LEGAL_PATH_INVALID' | 'E_LEGAL_PATH_NOT_ALLOWED'
+export type LegalErrorCode = 'E_LEGAL_PATH_INVALID' | 'E_LEGAL_PATH_NOT_ALLOWED' | 'E_LEGAL_PATH_SYMLINK'
 const LEGAL_HUMAN: Record<LegalErrorCode, { text: string; next: string }> = {
   E_LEGAL_PATH_INVALID: {
     text: '导出文件名里有不允许的字符',
@@ -11,6 +11,10 @@ const LEGAL_HUMAN: Record<LegalErrorCode, { text: string; next: string }> = {
   E_LEGAL_PATH_NOT_ALLOWED: {
     text: '导出路径跑到了允许目录之外',
     next: '只填文件名，不要带 / 或 ../',
+  },
+  E_LEGAL_PATH_SYMLINK: {
+    text: '导出目标是一个符号链接，拒绝写入',
+    next: '删掉 exports/ 下的同名软链，或换一个合同编号',
   },
 }
 /** `human sentence（E_CODE）｜Next: one action` — the only text shown to end users. */
@@ -55,4 +59,21 @@ export async function safeExportPath(baseDir: string, filename: string): Promise
     throw new LegalError('E_LEGAL_PATH_NOT_ALLOWED')
   }
   return realCandidate
+}
+
+/**
+ * Reject a pre-existing symbolic link at the final export path.
+ *
+ * `safeExportPath` re-anchors the directory, but `writeFile` would still follow
+ * a symlink planted at `exports/<contract_id>.json`. A missing target is fine;
+ * an existing regular file is overwritten as before.
+ */
+export async function assertNotSymlink(file: string): Promise<void> {
+  try {
+    const stat = await lstat(file)
+    if (stat.isSymbolicLink()) throw new LegalError('E_LEGAL_PATH_SYMLINK')
+  } catch (error) {
+    if (error instanceof LegalError) throw error
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+  }
 }
