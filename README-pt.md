@@ -127,7 +127,7 @@ Os nomes das ferramentas são a API estável (mantidos em inglês para casar com
 - Valores de retorno: número de cláusulas, não resolvidas, cobertura, chaves faltantes, problemas de numeração e o caminho de exportação com `sha256`.
 - O JSON da árvore de cláusulas: gravado em `$DSH_HOME/storages/dsh-legal-clause/exports/<contract_id>.json`; o arquivo original não muda.
 - O domínio de armazenamento `legal_clause` da sessão: `contracts` guarda árvores e `playbooks` guarda playbooks personalizados.
-- Arquivo de ouro: `samples/quickstart/expected/result.json` (gerado por uma execução real, não escrito à mão).
+- Arquivo de ouro: `samples/quickstart/expected/result.json` (gerado por uma mockup ilustrativo (saída real renderizada), não escrito à mão).
 
 ### Exemplos
 
@@ -137,7 +137,7 @@ Cole esta frase para o assistente (o prompt de demonstração do `package.json`,
 Tenho um acordo de confidencialidade de 10 cláusulas. Divida em uma árvore de cláusulas e diga quais das 12 cláusulas-chave estão faltando.
 ```
 
-Você também pode rodar (execução real; a captura é um render da saída deste comando):
+Você também pode rodar (mockup ilustrativo (saída real renderizada); a captura é um render da saída deste comando):
 
 ```sh
 pnpm build && node samples/quickstart/run.mjs --check
@@ -149,7 +149,7 @@ pnpm build && node samples/quickstart/run.mjs --check
 
 ![Saída real do quickstart do dsh-legal-clause](https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 Exemplo com fixture: entrada [`fixtures/public/mit/sample_nda.txt`](https://github.com/PerryLink/dsh-legal-clause/blob/main/fixtures/public/mit/sample_nda.txt) (amostra pública com licença MIT); comando `pnpm test`.
 

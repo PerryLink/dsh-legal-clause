@@ -149,7 +149,7 @@ pnpm build && node samples/quickstart/run.mjs --check
 
 ![dsh-legal-clause quickstart का वास्तविक टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 फ़िक्स्चर उदाहरण: इनपुट [`fixtures/public/mit/sample_nda.txt`](https://github.com/PerryLink/dsh-legal-clause/blob/main/fixtures/public/mit/sample_nda.txt) (MIT लाइसेंस वाला सार्वजनिक नमूना); कमांड `pnpm test`।
 

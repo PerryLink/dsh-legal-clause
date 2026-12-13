@@ -3,37 +3,42 @@
     "path": "docs/assets/quickstart.png",
     "kind": "quickstart",
     "alt": "dsh-legal-clause quickstart terminal output",
-    "caption": "Real command: node samples/quickstart/run.mjs --check — synthetic NDA, 10 clauses, 12-key playbook 10 present / 2 missing (price_adjustment, data_protection), no clause-number issues. Rendered from the captured terminal output.",
+    "caption": "Illustrative mockup: rendered from command: node samples/quickstart/run.mjs --check — synthetic NDA, 10 clauses, 12-key playbook 10 present / 2 missing (price_adjustment, data_protection), no clause-number issues. Rendered from the captured terminal output.",
     "command": "node samples/quickstart/run.mjs --check",
     "run_at": "2026-11-02T12:35:05Z",
     "output_sha256": "573c218063308733f534935296c80ce3604fca55d1296525dbcba2631957bd09",
     "output_path": "samples/quickstart/expected/result.json",
     "log": "docs/assets/quickstart.log",
     "log_sha256": "fd937eced0bdbc5a6591b3d93220cd3495cd7e9d61d995e7c6180170c3534f90",
-    "image_sha256": "f4772e46937188ee47115e06be987ca974d3ee9908deff022a31bf7ac6b5c473"
+    "image_sha256": "f4772e46937188ee47115e06be987ca974d3ee9908deff022a31bf7ac6b5c473",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-legal-clause-hero.png",
     "kind": "hero",
     "alt": "dsh-legal-clause terminal output",
-    "caption": "Real dsh-legal-clause local test run; 5 tests passed."
+    "caption": "Illustrative mockup: rendered from dsh-legal-clause local test run; 5 tests passed.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-legal-clause-demo.gif",
     "kind": "demo",
     "alt": "Animated dsh-legal-clause terminal session",
-    "caption": "The same run, assembled line by line."
+    "caption": "Illustrative mockup: The same run, assembled line by line.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-legal-clause-capability.png",
     "kind": "capability",
     "alt": "dsh-legal-clause real test run",
-    "caption": "Real command: node --test test/clause-integrity.test.mjs — 3 tests passed, 0 failed (clause numbering integrity). Run 2026-11-01; the image is rendered from the captured terminal output."
+    "caption": "Illustrative mockup: rendered from command: node --test test/clause-integrity.test.mjs — 3 tests passed, 0 failed (clause numbering integrity). Run 2026-11-01; the image is rendered from the captured terminal output.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-legal-clause-capability2.png",
     "kind": "capability",
     "alt": "dsh-legal-clause second capability run",
-    "caption": "Real command: node --test test/coverage.test.mjs — 3 tests passed, 0 failed (Playbook coverage: mapped, missing and coverage ratio.) Run 2026-11-01; rendered from the captured terminal output."
+    "caption": "Illustrative mockup: rendered from command: node --test test/coverage.test.mjs — 3 tests passed, 0 failed (Playbook coverage: mapped, missing and coverage ratio.) Run 2026-11-01; rendered from the captured terminal output.",
+    "illustrative": true
   }
 ]
