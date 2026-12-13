@@ -113,7 +113,7 @@
     "@deepseek-ai/dsh-user-approval": "0.3.0-rc.1",
     "@deepseek-ai/dsh-util-values": "0.3.0-rc.1",
     "@deepseek-ai/schemastery": "3.20.0",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.11",
     "typescript": "7.0.2"
   },
   "homepage": "https://perrylink.github.io/dsh-plugins/packages/dsh-legal-clause.html",
