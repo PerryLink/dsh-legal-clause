@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-en-light.webp" width="100%" alt="Banner de dsh-legal-clause: el nombre y dos frases de valor a la izquierda; a la derecha, el árbol de cláusulas — diez nodos numerados, cada uno con la clave a la que se asignó — y la tira de cobertura de 12 casillas con 10 claves llenas y las dos claves ausentes price_adjustment y data_protection en hueco, sin cláusulas sin asignar">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-legal-clause: la llamada legal_playbook_check expandida en la interfaz web de DeepSeek Harness, con el id de contrato de entrada y la cobertura real del playbook devuelta por la herramienta">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>legal_playbook_check</code> — el id de contrato <code>NDA-2026-001</code> producido por <code>legal_clause_tree</code> como entrada y el <code>playbook coverage 0.83 missing=2</code> real de la herramienta como salida; en el mismo turno también se ven las llamadas reales a <code>legal_clause_tree</code> (10 cláusulas, 0 sin mapear), <code>legal_clause_integrity</code> (10 cláusulas, 0 problemas de numeración), <code>legal_coverage_check</code> (cobertura 83,33 %) y <code>legal_export_tree</code>. La sesión es un fixture construido a partir de las salidas reales de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-legal-clause
+
+Versión actual `0.2.9`.
 
 **Convierte un contrato en un árbol de cláusulas, lo contrasta con un playbook de 12 claves y muestra al instante qué claves faltan — todo local.**
 
@@ -337,6 +338,8 @@ pnpm build && node samples/quickstart/run.mjs --check
 | `samples/quickstart/` | NDA sintético, script de ejecución y archivo dorado |
 | `scripts/` | lint, aceptación, gate, comprobación de pack y generador de imágenes |
 | `docs/assets/` | banner hero, diagrama flow-v5 y capturas reales |
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-legal-clause-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para el banner hero, SVG escrito a mano para el diagrama de estructura flow-v5) y se puede volver a ejecutar; el diagrama de flujo antiguo de una sola piel queda en `docs/assets/` para enlaces externos, mientras que los README solo referencian el nuevo hero y el diagrama flow-v5, cada uno en claro y oscuro. `quickstart.png` es un render de la salida capturada de `node samples/quickstart/run.mjs --check`.
 

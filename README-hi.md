@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-en-light.webp" width="100%" alt="dsh-legal-clause बैनर: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर बना क्लॉज़-वृक्ष — दस क्रमांकित नोड, हर एक उस कुंजी के साथ जिस पर वह मैप हुआ — और 12 खानों की कवरेज पट्टी जिसमें 10 कुंजियाँ भरी और price_adjustment व data_protection दो कुंजियाँ खाली हैं, अनमैप्ड 0">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-tool-card-2026-12-13.png" width="100%" alt="dsh-legal-clause का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में legal_playbook_check कॉल खुला हुआ, इनपुट अनुबंध id और टूल द्वारा लौटाया गया वास्तविक playbook कवरेज">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>legal_playbook_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में <code>legal_clause_tree</code> से बना अनुबंध id <code>NDA-2026-001</code> और आउटपुट में टूल का वास्तविक <code>playbook coverage 0.83 missing=2</code>; उसी टर्न में <code>legal_clause_tree</code> (10 क्लॉज़, 0 अनमैप्ड), <code>legal_clause_integrity</code> (10 क्लॉज़, 0 नंबरिंग समस्याएँ), <code>legal_coverage_check</code> (83.33% कवरेज) और <code>legal_export_tree</code> की वास्तविक कॉलें भी दिखती हैं। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-legal-clause
+
+वर्तमान संस्करण `0.2.9`।
 
 **एक अनुबंध को क्लॉज़-वृक्ष में बदलें, 12-कुंजी playbook से मिलाएँ और तुरंत देखें कि कौन-सी कुंजियाँ गायब हैं — पूरी तरह स्थानीय।**
 
@@ -337,6 +338,8 @@ pnpm build && node samples/quickstart/run.mjs --check
 | `samples/quickstart/` | सिंथेटिक NDA, रन स्क्रिप्ट और गोल्डन आउटपुट |
 | `scripts/` | lint, स्वीकृति, gate, pack जाँच और चित्र जनरेटर |
 | `docs/assets/` | हीरो बैनर, flow-v5 संरचना चित्र और वास्तविक रन कैप्चर |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-legal-clause-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनती हैं (hero बैनर के लिए Pillow, flow-v5 संरचना चित्र के लिए हाथ से लिखा SVG) और दोबारा चलाई जा सकती हैं; पुराना एकल-स्किन फ़्लो चित्र बाहरी लिंक के लिए `docs/assets/` में रहता है, जबकि README केवल नए hero और flow-v5 संरचना चित्र को संदर्भित करते हैं, दोनों हल्के और गहरे रूप में। `quickstart.png` कैप्चर किए गए `node samples/quickstart/run.mjs --check` आउटपुट का रेंडर है।
 

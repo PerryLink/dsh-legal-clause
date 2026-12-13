@@ -1,0 +1,59 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-legal-clause",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs --check",
+    "$ pnpm test"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs --check",
+    "pnpm test"
+  ],
+  "renderer": "scripts/gen-readme-assets.py + scripts/capture-real-v3.mjs",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-legal-clause-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T12:33:32.098Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-legal-clause-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-k/toolview-legal-clause-20261213/session.v4.jsonl",
+      "tool": "legal_playbook_check",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-k/spec-dsh-legal-clause.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-k/scripts/capture-real-v3.mjs <token-url-file> toolview-legal-clause-20261213 legal_playbook_check docs/assets/dsh-legal-clause-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"legal_playbook_check\"]",
+        "card_state_ok": "[data-tool=\"legal_playbook_check\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"legal_playbook_check\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 5 real tool calls (legal_clause_tree → legal_playbook_check → legal_clause_integrity → legal_coverage_check → legal_export_tree); the capture expands the single [data-tool=\"legal_playbook_check\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"legal_playbook_check\" and the input contract id NDA-2026-001",
+        "output section is the tool's real render() text: \"playbook coverage 0.83 missing=2\"",
+        "the same fixture session contains the real outputs \"tree 10 clauses unresolved=0\", \"clauses=10 issues=0\", \"coverage=83.33%\" and the export path for NDA-2026-001",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "54d883e30ae5d240c455f67236a2cc5c187eeaa093c7842a2fd72e2523507f6b",
+      "image_bytes": 110247,
+      "alt": "dsh-legal-clause real tool-result card: the legal_playbook_check call expanded in the DeepSeek Harness Web UI, showing its input contract id and the tool's real playbook coverage output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the legal_playbook_check tool result from a fixture session built with the plugin's real output — legal_clause_tree parses 10 clauses with 0 unresolved, then the stored tree (NDA-2026-001) is checked against the 12-key playbook: coverage 0.83, 2 keys missing (price_adjustment, data_protection), 0 numbering issues in the same turn. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-legal-clause-tool-card-2026-12-13.png"
+}

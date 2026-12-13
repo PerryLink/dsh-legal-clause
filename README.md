@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-hero-zh-light.webp" width="100%" alt="dsh-legal-clause 配图：左列是插件名与两行价值句；右侧是拆出来的条款树——10 个编号节点各自挂着映射到的键，下面是 12 格覆盖率条（10 格命中、2 格空着）与缺失的 price_adjustment、data_protection 两个键，未映射 0">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-legal-clause/main/docs/assets/dsh-legal-clause-tool-card-2026-12-13.png" width="100%" alt="dsh-legal-clause 真实工具结果卡片：DeepSeek Harness Web UI 中 legal_playbook_check 工具调用展开后的输入参数，以及工具真实返回的 playbook 覆盖率与缺失键数">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>legal_playbook_check</code> 工具结果的真实渲染——输入是 <code>legal_clause_tree</code> 拆出的合同编号 <code>NDA-2026-001</code>，输出是工具真实返回的 <code>playbook coverage 0.83 missing=2</code>；同一轮里还能看到真实调用的 <code>legal_clause_tree</code>（10 个条款、0 个未映射）、<code>legal_clause_integrity</code>（10 个条款、0 条编号问题）、<code>legal_coverage_check</code>（覆盖率 83.33%）与 <code>legal_export_tree</code>。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-legal-clause
+
+当前版本 `0.2.9`。
 
 **把一份合同文本拆成条款树、对齐 12 项关键条款 playbook，并当场列出缺了哪几项——全程本地。**
 
@@ -337,6 +338,8 @@ pnpm build && node samples/quickstart/run.mjs --check
 | `samples/quickstart/` | 合成 NDA、运行脚本与金标 |
 | `scripts/` | lint、验收、gate、pack 校验与配图脚本 |
 | `docs/assets/` | hero 横幅、flow-v5 结构图与真实运行截图 |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-legal-clause-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 开头配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画、flow-v5 结构图用手写 SVG 画——可重复执行；旧的单版流程图保留在 `docs/assets/` 供外链使用，README 只引用新的 hero 与 flow-v5 结构图（各含深浅双版）；`quickstart.png` 是 `node samples/quickstart/run.mjs --check` 捕获输出的渲染。
 

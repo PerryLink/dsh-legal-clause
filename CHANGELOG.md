@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-legal-clause-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `legal_clause_tree` / `legal_playbook_check` / `legal_clause_integrity` / `legal_coverage_check` / `legal_export_tree` output on `samples/quickstart/input/synthetic-nda-2026.txt` (10 clauses, 0 unresolved; playbook coverage 0.83 with 2 missing keys — price_adjustment, data_protection; 0 numbering issues). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. The five READMEs also gain a current-version line (they had none). Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.1] — 2026-11-13
 
 ### Changed
