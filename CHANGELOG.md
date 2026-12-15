@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.10] - 2026-12-15
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
+
 ## [0.2.9] - 2026-12-13
 
 ### Changed
@@ -37,8 +45,6 @@
 ### Added
 
 - `legal_coverage_check`: coverage against the 12-key playbook — mapped keys, missing keys and the coverage ratio. Read-only; it does not judge clause quality. Verified by `node --test test/*.test.mjs` (11/11).
-
-## [Unreleased]
 
 ## [0.2.8] - 2026-12-13
 
