@@ -17,10 +17,10 @@ DeepSeek Harness के लिए अनुबंध-क्लॉज़ स्�
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-legal-clause?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-clause)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-legal-clause/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-clause/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-legal-clause?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-clause/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-legal-clause?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-clause)
@@ -219,7 +219,7 @@ pnpm build && node samples/quickstart/run.mjs --check
 <details>
 <summary>इंस्टॉल या माउंट नहीं हो रहा। क्या करें?</summary>
 
-देखें कि `node --version` ≥24.9 और <25 है और `dsh --version` `>=0.2.2-rc.3 <0.4.0` के भीतर है, फिर `dsh plugin --profile <profile> add dsh-legal-clause` चलाएँ। होस्ट को `tools` और `storageDomain` दोनों देना होंगे (कठोर निर्भरता), वरना प्लगइन माउंट नहीं होता। पूरी त्रुटि तालिका [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) में है।
+देखें कि `node --version` ≥24.9 और <25 है और `dsh --version` `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` के भीतर है, फिर `dsh plugin --profile <profile> add dsh-legal-clause` चलाएँ। होस्ट को `tools` और `storageDomain` दोनों देना होंगे (कठोर निर्भरता), वरना प्लगइन माउंट नहीं होता। पूरी त्रुटि तालिका [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) में है।
 
 </details>
 
@@ -281,16 +281,16 @@ pnpm build && node samples/quickstart/run.mjs --check
 - **केवल सादा टेक्स्ट।** `.docx` / `.doc`, PDF, स्कैन या तस्वीरें नहीं; पहले UTF-8 सादे टेक्स्ट में बदलें और स्कैन पर OCR करें।
 - **शुरुआती नंबरिंग पर निर्भर।** हर क्लॉज़ अपनी पंक्ति में और अरबी अंक (`1.`, `1.2`, `1)`) से शुरू होना चाहिए; शब्दों वाली नंबरिंग और नंबर खो चुके निर्यात `E_CLAUSE_TREE_INVALID` के साथ विफल होते हैं।
 - **कीवर्ड स्टैटिक हैं।** कीवर्ड मिलने पर क्लॉज़ मैप हो जाता है — चीनी और अंग्रेज़ी सहित — बिना अर्थ-समझ और बिना गुणवत्ता-निर्णय; अलग शब्दावली `unresolved` या पास की कुंजी दे सकती है, और कवरेज का अर्थ केवल «12 में से कितनी कुंजियाँ दिखीं» है।
-- **`text_hash` SHA-256 नहीं है।** क्लॉज़ रिकॉर्ड का `text_hash` मुख्य भाग के base64 के पहले 16 अक्षर हैं; यह केवल क्लॉज़ को मोटे तौर पर अलग पहचानने के लिए है, साक्ष्य के लिए सामग्री हैश कभी नहीं।
+- **`text_hash` छोटा किया गया SHA-256 है।** क्लॉज़ रिकॉर्ड का `text_hash` मुख्य भाग के SHA-256 के पहले 16 हेक्स अक्षर (64-bit फ़िंगरप्रिंट) हैं; यह केवल मोटे तौर पर पहचानने के लिए है और पूरा पाठ या पूर्ण हैश साक्ष्य का विकल्प नहीं।
 - **निर्यातित `contract_id` फ़ाइल नाम से सीमित है।** `/`, `..`, स्पेस या चीनी अक्षर वाले अनुबंध ID अस्वीकार होते हैं (`E_LEGAL_PATH_INVALID`); `NDA-2026-001` जैसा ASCII ID इस्तेमाल करें।
-- **नंबरिंग स्कैन सीमित है।** शीर्ष-स्तरीय नंबर 5000 से अधिक होने पर एक ही श्रेणी-त्रुटि लौटती है और अंतराल का विवरण नहीं।
+- **नंबरिंग स्कैन सीमित है।** 5000 से ऊपर अंतराल नहीं खोले जाते और केवल `E_CLAUSE_NUMBER_RANGE` मिलता है; डुप्लिकेट और क्रम-भंग जाँचें फिर भी चलती हैं।
 - **कोई UI या क्लाइंट आधा नहीं।** शुद्ध होस्ट प्लगइन, बिना ब्राउज़र इंटरफ़ेस या एडिटर; सभी परिणाम टूल आउटपुट और निर्यातित JSON से आते हैं।
 
 ## संगतता
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh >=0.2.2-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | प्लेटफ़ॉर्म | जहाँ DSH चलता है; केवल स्थानीय फ़ाइलें |
 | डेटा | कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं |

@@ -17,10 +17,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-legal-clause?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-clause)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-legal-clause/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-clause/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-legal-clause?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-clause/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-legal-clause?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-clause)
@@ -219,7 +219,7 @@ Built-in 12-key playbook:
 <details>
 <summary>It will not install or mount. What now?</summary>
 
-Check that `node --version` is ≥24.9 and <25 and that `dsh --version` is within `>=0.2.2-rc.3 <0.4.0`, then run `dsh plugin --profile <profile> add dsh-legal-clause`. The host must provide both `tools` and `storageDomain` (hard dependency), otherwise the plugin does not mount. The full error table is in [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
+Check that `node --version` is ≥24.9 and <25 and that `dsh --version` is within `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0`, then run `dsh plugin --profile <profile> add dsh-legal-clause`. The host must provide both `tools` and `storageDomain` (hard dependency), otherwise the plugin does not mount. The full error table is in [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 </details>
 
@@ -281,16 +281,16 @@ external systems: none
 - **Plain text only.** No `.docx` / `.doc`, PDF, scans or images; convert to UTF-8 plain text first, and run OCR on scans.
 - **Depends on leading numbers.** Each clause must be on its own line and start with an Arabic number (`1.`, `1.2`, `1)`); worded numbering and exports that dropped the numbers fail with `E_CLAUSE_TREE_INVALID`.
 - **Keywords are static.** A keyword hit maps the clause — Chinese and English included — with no semantic understanding and no quality judgement; different wording may produce `unresolved` or an adjacent key, and coverage only means "how many of the 12 keys appeared".
-- **`text_hash` is not SHA-256.** The `text_hash` on a clause record is the first 16 characters of the body's base64, useful only to roughly distinguish clauses, never as a content hash for evidence.
+- **`text_hash` is a truncated SHA-256.** The `text_hash` on a clause record is the first 16 hex characters of the body's SHA-256 (a 64-bit fingerprint), useful only to roughly distinguish clauses and never a substitute for the full text or full hash evidence.
 - **Exported `contract_id` is filename-restricted.** Contract IDs containing `/`, `..`, spaces or Chinese characters are rejected (`E_LEGAL_PATH_INVALID`); use an ASCII ID such as `NDA-2026-001`.
-- **Numbering scan is bounded.** A top-level number above 5000 returns one range error and no gap details.
+- **Numbering scan is bounded.** Above 5000 the gap scan is not expanded and only `E_CLAUSE_NUMBER_RANGE` is reported; duplicate and out-of-order checks still run.
 - **No UI/client half.** A pure host plugin with no browser UI or editor; every result is returned through tool output and the exported JSON.
 
 ## Compatibility
 
 | Surface | Status |
 |---|---|
-| Harness | `dsh >=0.2.2-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Platforms | Anywhere DSH runs; local files only |
 | Data | No network, no model call, no upload |

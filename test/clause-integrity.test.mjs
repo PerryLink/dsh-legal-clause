@@ -56,3 +56,9 @@ test('an empty clause list yields no issues', () => {
 test('empty contract text is rejected as empty, not scanned', async () => {
   await assert.rejects(() => tools['legal_clause_integrity'].execute({ text: '   ' }, exec), /E_CLAUSE_EMPTY/)
 })
+
+test('a huge clause number still reports duplicates and ordering issues', async () => {
+  const r = await tools['legal_clause_integrity'].execute({ text: '3000000. X\n3000000. Y' }, exec)
+  assert.ok(r.issues.some((i) => i.code === 'E_CLAUSE_NUMBER_RANGE'))
+  assert.ok(r.issues.some((i) => i.code === 'E_CLAUSE_NUMBER_DUPLICATE'))
+})

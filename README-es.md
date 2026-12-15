@@ -17,10 +17,10 @@ Un verificador estático de cláusulas para DeepSeek Harness: divide las cláusu
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-legal-clause?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-clause)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-legal-clause/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-clause/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-legal-clause?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-clause/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-legal-clause?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-clause)
@@ -219,7 +219,7 @@ Playbook integrado de 12 claves:
 <details>
 <summary>No se instala o no se monta. ¿Qué hago?</summary>
 
-Comprueba que `node --version` sea ≥24.9 y <25 y que `dsh --version` esté dentro de `>=0.2.2-rc.3 <0.4.0`, y luego ejecuta `dsh plugin --profile <profile> add dsh-legal-clause`. El host debe proporcionar `tools` y `storageDomain` (dependencia dura); si falta alguno, el plugin no se monta. La tabla completa de errores está en [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
+Comprueba que `node --version` sea ≥24.9 y <25 y que `dsh --version` esté dentro de `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0`, y luego ejecuta `dsh plugin --profile <profile> add dsh-legal-clause`. El host debe proporcionar `tools` y `storageDomain` (dependencia dura); si falta alguno, el plugin no se monta. La tabla completa de errores está en [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 </details>
 
@@ -281,16 +281,16 @@ sistemas externos: ninguno
 - **Solo texto plano.** Nada de `.docx` / `.doc`, PDF, escaneos ni imágenes; convierte primero a texto plano UTF-8 y haz OCR en los escaneos.
 - **Depende de la numeración inicial.** Cada cláusula debe estar en su propia línea y empezar por un número arábigo (`1.`, `1.2`, `1)`); la numeración con palabras y las exportaciones que perdieron los números fallan con `E_CLAUSE_TREE_INVALID`.
 - **Las palabras clave son estáticas.** Una coincidencia mapea la cláusula —también en chino e inglés— sin comprensión semántica ni juicio de calidad; otra redacción puede producir `unresolved` o una clave adyacente, y la cobertura solo significa «cuántas de las 12 claves aparecieron».
-- **`text_hash` no es SHA-256.** El `text_hash` de una cláusula son los primeros 16 caracteres del base64 del cuerpo; solo sirve para distinguir cláusulas de forma aproximada y nunca como hash de contenido para evidencia.
+- **`text_hash` es un SHA-256 truncado.** El `text_hash` de una cláusula son los primeros 16 caracteres hexadecimales del SHA-256 del cuerpo (huella de 64 bits); solo sirve para distinguir cláusulas de forma aproximada y nunca sustituye al texto completo ni a un hash íntegro como evidencia.
 - **El `contract_id` exportado está restringido por el nombre de archivo.** Los IDs con `/`, `..`, espacios o caracteres chinos se rechazan (`E_LEGAL_PATH_INVALID`); usa un ID ASCII como `NDA-2026-001`.
-- **El escaneo de numeración está acotado.** Un número de primer nivel mayor que 5000 devuelve un único error de rango y ningún detalle de huecos.
+- **El escaneo de numeración está acotado.** Por encima de 5000 no se expanden los huecos y solo se informa `E_CLAUSE_NUMBER_RANGE`; las comprobaciones de duplicados y orden siguen ejecutándose.
 - **Sin UI ni mitad cliente.** Plugin puro de host, sin interfaz de navegador ni editor; todos los resultados salen por la salida de las herramientas y el JSON exportado.
 
 ## Compatibilidad
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh >=0.2.2-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Donde corra DSH; solo archivos locales |
 | Datos | Sin red, sin llamada a modelo, sin subida |

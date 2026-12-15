@@ -17,10 +17,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-legal-clause?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-clause)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-legal-clause/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-clause/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-legal-clause?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-legal-clause/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-legal-clause?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-legal-clause)
@@ -219,7 +219,7 @@ fixture 示例：输入 [`fixtures/public/mit/sample_nda.txt`](https://github.co
 <details>
 <summary>装不上或挂载失败怎么办？</summary>
 
-先看 `node --version` 是否 ≥24.9 且 <25、`dsh --version` 是否在 `>=0.2.2-rc.3 <0.4.0`，再跑 `dsh plugin --profile <profile> add dsh-legal-clause`。宿主必须提供 `tools` 与 `storageDomain` 两个服务（插件硬依赖），否则不会挂载。完整错误对照见 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
+先看 `node --version` 是否 ≥24.9 且 <25、`dsh --version` 是否在 `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0`，再跑 `dsh plugin --profile <profile> add dsh-legal-clause`。宿主必须提供 `tools` 与 `storageDomain` 两个服务（插件硬依赖），否则不会挂载。完整错误对照见 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
 
 </details>
 
@@ -281,16 +281,16 @@ fixture 示例：输入 [`fixtures/public/mit/sample_nda.txt`](https://github.co
 - **只吃纯文本。** 不支持 `.docx` / `.doc`、PDF、扫描件与图片；先转成 UTF-8 纯文本，扫描件先 OCR。
 - **依赖行首编号。** 条款必须单独一行、以阿拉伯数字编号开头（`1.`、`1.2`、`1)`）；「第一条」这类写法、丢编号的导出文本都会 `E_CLAUSE_TREE_INVALID`。
 - **关键词是静态匹配。** 中英文关键词命中即映射，不做语义理解，不判断条款写得好不好；换了说法可能得到 `unresolved` 或映射到相邻键，覆盖率只代表「12 个键出现了几个」。
-- **`text_hash` 不是 SHA-256。** 条款记录里的 `text_hash` 是正文 base64 的前 16 个字符，只能粗略区分条款，不能当内容哈希做证据。
+- **`text_hash` 是截断 SHA-256。** 条款记录里的 `text_hash` 是正文 SHA-256 的前 16 个十六进制字符（64-bit 指纹），只用于粗略区分条款，不替代全文或完整哈希证据。
 - **导出的 `contract_id` 受文件名白名单限制。** 含 `/`、`..`、空格或中文的合同编号会被拒绝（`E_LEGAL_PATH_INVALID`）；请用 `NDA-2026-001` 这类纯 ASCII 编号。
-- **编号扫描有上限。** 顶级编号 > 5000 只报一条范围错误，缺口明细不再展开。
+- **编号扫描有上限。** 顶级编号 > 5000 时缺口明细不再展开，只报一条 `E_CLAUSE_NUMBER_RANGE`；重复编号与乱序仍会继续检查。
 - **无 UI/客户端半。** 纯 host 插件，没有浏览器界面或编辑器；所有结果通过工具返回值与导出 JSON 呈现。
 
 ## 兼容性
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh >=0.2.2-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | 平台 | 任何 DSH 可运行处；仅本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |
