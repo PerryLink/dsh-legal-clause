@@ -6,13 +6,13 @@
 
 # dsh-legal-clause
 
-Current version `0.2.10`.
+Current version `0.2.11`.
 
 **Turn one contract into a clause tree, map it against a 12-key playbook, and see the missing keys right away — entirely local.**
 
 A contract-clause static checker for DeepSeek Harness: it splits clauses by their leading numbers, maps each clause to one of 12 keys across risk / control / commercial / performance using title and body keywords, then reports gaps and numbering problems. No network, no model call, no upload.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 

@@ -6,13 +6,13 @@
 
 # dsh-legal-clause
 
-Versión actual `0.2.10`.
+Versión actual `0.2.11`.
 
 **Convierte un contrato en un árbol de cláusulas, lo contrasta con un playbook de 12 claves y muestra al instante qué claves faltan — todo local.**
 
 Un verificador estático de cláusulas para DeepSeek Harness: divide las cláusulas por su numeración inicial, mapea cada una a una de 12 claves (riesgo / control / comercial / ejecución) con palabras clave del título y del cuerpo, y reporta huecos y problemas de numeración. Sin red, sin llamada a modelo y sin subida de datos.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
