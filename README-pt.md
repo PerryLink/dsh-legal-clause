@@ -6,7 +6,7 @@
 
 # dsh-legal-clause
 
-Versão atual `0.2.11`.
+Versão atual `0.2.12`.
 
 **Transforme um contrato em árvore de cláusulas, alinhe-o a um playbook de 12 chaves e veja na hora quais chaves faltam — tudo local.**
 
