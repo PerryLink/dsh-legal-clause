@@ -6,7 +6,7 @@
 
 # dsh-legal-clause
 
-Current version `0.2.12`.
+Current version `0.2.13`.
 
 **Turn one contract into a clause tree, map it against a 12-key playbook, and see the missing keys right away — entirely local.**
 
