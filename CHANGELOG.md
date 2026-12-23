@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
+### Added
+
+- CN technology-transfer contract engine: 4 archetypes (`ASSIGNMENT`, `LICENSE`, `CO_DEV`, `EQUITY_EMPOWERMENT`), 28 deterministic rules, and DomainResultV1 export.
+
 ## [0.2.14] - 2026-12-23
 
 - Maintenance release: sync the latest repository state, metadata and documentation.

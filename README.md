@@ -48,6 +48,7 @@ pnpm build && node samples/quickstart/run.mjs --check
 - **内置 12 键与自定义 Playbook**：内置覆盖风险（`confidentiality`/`liability`/`indemnity`）、控制（`termination`/`assignment`/`governing_law`/`dispute`）、商务（`payment`/`price_adjustment`/`ip`）与履约（`warranty`/`data_protection`）四类共 12 项条款，也支持通过 `legal_playbook_register` 注册团队自定义版本。
 - **编号完整性与无状态覆盖检查**：`legal_clause_integrity` 检测重号、跳号、乱序与超限编号（>5000 报 `E_CLAUSE_NUMBER_RANGE`）；`legal_coverage_check` 支持不落库快速检查纯文本覆盖率。
 - **可校验 JSON 导出**：`legal_export_tree` 将条款树导出至 `exports/<contract_id>.json` 并返回文件 `sha256`。
+- **科技成果转化合同 4 类路由与 28 条规则引擎（`reviewTechTransferContract`）**：覆盖技术转让（`ASSIGNMENT`）、技术许可（`LICENSE`）、合作开发（`CO_DEV`）与职务成果赋权作价入股（`EQUITY_EMPOWERMENT`），提供科研院所/企业双立场修改建议，涵盖民法典第 850 条非法垄断风险、国知局登记簿核查、财税〔2016〕36 号免税与同票陷阱、2026 商务部/科技部 48 号公告跨境前置登记、《科技进步法》第 32 条政府介入权、2025《反不正当竞争法》第 10 条及 DOCX `<w:vanish/>` 隐藏条款检测，返回标准 `DomainResultV1` 结果与抑制规则日志。
 
 ## 工作原理
 
