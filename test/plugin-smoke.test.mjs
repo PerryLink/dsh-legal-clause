@@ -48,7 +48,7 @@ test('apply() registers the tools against a minimal host', async () => {
 
   assert.equal(plugin.name, 'dsh-legal-clause')
   assert.deepEqual(plugin.inject, ["tools","storageDomain"])
-  assert.equal(tools.length, 7)
+  assert.equal(tools.length, 8)
   for (const tool of tools) {
     assert.equal(typeof tool.name, 'string')
     assert.ok(tool.name.length > 0)

@@ -19,7 +19,7 @@ const WIRE_NAME = /^[a-zA-Z0-9_-]+$/
 
 test('every registered tool name is a valid model wire name', () => {
   const tools = createTools({ contracts: new T(), baseDir: '/tmp/legal-wire' })
-  assert.equal(tools.length, 7)
+  assert.equal(tools.length, 8)
   for (const tool of tools) {
     assert.match(tool.name, WIRE_NAME, `${tool.name} would be rejected by the provider`)
     assert.ok(!tool.name.includes('.'), `${tool.name} must not contain a dot`)

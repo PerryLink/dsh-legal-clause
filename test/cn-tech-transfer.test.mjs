@@ -42,3 +42,24 @@ test('reviewTechTransferContract flags stale AUCL Art.9, 2026 No.48 cross-border
   // CO_DEV-only rule TT-006 must be logged as suppressed
   assert.ok(res.data.suppressedRules.some((s) => s.ruleId === 'TT-006'));
 });
+
+test('legal_tech_transfer_review tool is registered in createTools and executes end-to-end', async () => {
+  const { createTools } = await import('../lib/plugin/tools.js');
+  const noopTable = {
+    get: () => undefined,
+    entries: () => [][Symbol.iterator](),
+    size: 0,
+    put: async () => {},
+  };
+  const tools = createTools({ contracts: noopTable, baseDir: '/tmp/legal-tt' });
+  const ttTool = tools.find((t) => t.name === 'legal_tech_transfer_review');
+  assert.ok(ttTool, 'legal_tech_transfer_review should be registered');
+  const out = await ttTool.execute({
+    contract_text: '职务科技成果作价入股与赋权协议\n商业秘密保护依照《反不正当竞争法》第九条执行。',
+    stance: 'ENTERPRISE_LICENSEE',
+  });
+  assert.equal(out.schemaVersion, 'DomainResult/v1');
+  assert.equal(out.archetype, 'EQUITY_EMPOWERMENT');
+  assert.equal(out.stance, 'ENTERPRISE_LICENSEE');
+  assert.ok(out.findingCount > 0);
+});
