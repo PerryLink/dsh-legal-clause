@@ -26,6 +26,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 轴1 执�
 dsh plugin --profile web add dsh-legal-clause
 ```
 
+### 装完后第一句试试
+
+> 我有一份 10 条的保密协议文本，帮我拆成条款树，看看 12 项关键条款缺哪几项。
+
+*(自带样例路径：`samples/quickstart/input/synthetic-nda-2026.txt`，零准备直接可测)*
+
+
 2. 最小配置（`cordis.patch.yml`，依赖宿主 `tools` 与 `storageDomain` 服务）：
 
 ```yaml
@@ -34,11 +41,13 @@ dsh plugin --profile web add dsh-legal-clause
       name: dsh-legal-clause
 ```
 
-3. 运行随包样例验证：
+3. 运行随包样例验证，或在会话中发一条无状态只读验活指令（例如：“用 `legal_coverage_check` 检查这份合同正文是否缺少保密、违约责任与争议解决条款”）：
 
 ```sh
 pnpm build && node samples/quickstart/run.mjs --check
 ```
+
+> **格式边界提示**：条款树解析器接收 **UTF-8 纯文本合同**（不直接解析 `.pdf`；扫描件或 PDF 请先转为文本后再传入）。
 
 卸载命令：`dsh plugin --profile web remove dsh-legal-clause`。
 

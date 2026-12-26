@@ -26,6 +26,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Local stor
 dsh plugin --profile web add dsh-legal-clause
 ```
 
+### Try this first after install
+
+> 我有一份 10 条的保密协议文本，帮我拆成条款树，看看 12 项关键条款缺哪几项。
+
+*(Bundled sample: `samples/quickstart/input/synthetic-nda-2026.txt`)*
+
+
 2. Minimal configuration (`cordis.patch.yml`, requires host `tools` and `storageDomain` services):
 
 ```yaml
@@ -34,11 +41,13 @@ dsh plugin --profile web add dsh-legal-clause
       name: dsh-legal-clause
 ```
 
-3. Verify with the bundled sample:
+3. Verify with the bundled sample, or try a stateless read-only first prompt in chat (*"Use `legal_coverage_check` to check whether this contract text covers confidentiality, liability, and dispute resolution"*):
 
 ```sh
 pnpm build && node samples/quickstart/run.mjs --check
 ```
+
+> **Format note**: Accepts **UTF-8 plain-text contracts** (does not parse `.pdf` directly — extract or convert PDFs to text first).
 
 Uninstall with `dsh plugin --profile web remove dsh-legal-clause`.
 
