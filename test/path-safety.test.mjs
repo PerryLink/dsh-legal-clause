@@ -79,7 +79,7 @@ test('the export tool refuses a traversal contract id', async () => {
   } finally { await rm(dir, { recursive: true, force: true }) }
 })
 
-test('a symlinked export file is rejected and the target is unchanged', async () => {
+test('a symlinked export file is rejected and the target is unchanged', async (t) => {
   const dir = await temp()
   try {
     const baseDir = path.join(dir, 'store')
@@ -89,7 +89,15 @@ test('a symlinked export file is rejected and the target is unchanged', async ()
     const target = path.join(dir, 'target.txt')
     await writeFile(target, 'ORIGINAL')
     await mkdir(path.join(baseDir, 'exports'), { recursive: true })
-    await symlink(target, path.join(baseDir, 'exports', 's1.json'))
+    try {
+      await symlink(target, path.join(baseDir, 'exports', 's1.json'))
+    } catch (error) {
+      if (process.platform === 'win32' && ['EPERM', 'EACCES'].includes(error?.code)) {
+        t.skip('creating file symlinks requires elevated privileges on Windows')
+        return
+      }
+      throw error
+    }
     await assert.rejects(() => by['legal_export_tree'].execute({ contract_id: 's1' }, exec), code('E_LEGAL_PATH_SYMLINK'))
     assert.equal(await readFile(target, 'utf8'), 'ORIGINAL')
   } finally { await rm(dir, { recursive: true, force: true }) }
